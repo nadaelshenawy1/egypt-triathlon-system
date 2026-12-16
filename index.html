@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منظومة الاتحاد المصري للترايثلون — نموذج تجريبي</title>
+<meta name="claude:search" content="نموذج تجريبي لمنظومة إدارة اتحاد ترايثلون: تسجيل واعتماد اللاعبين والأندية، البطولات والتسجيل فيها، إدخال النتائج والترتيب حسب الفئات العمرية، التصنيف السنوي، ولوحة متابعة. واجهة عربية بصلاحيات للاتحاد ومسؤولي الأندية.">
+<style>
+:root{
+  --bg:#f4f6f9; --card:#fff; --ink:#18212f; --muted:#5d6b7e; --line:#e2e7ee;
+  --brand:#0b3d6e; --brand2:#0f6fb5; --accent:#0aa38f; --warn:#c77700; --bad:#c62f2f; --ok:#16843f;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
+a{color:var(--brand2)}
+header{background:var(--brand);color:#fff;display:flex;align-items:center;gap:16px;padding:12px 20px;flex-wrap:wrap}
+header .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+header .logo .mark{width:34px;height:34px;border-radius:50%;background:conic-gradient(#3fa9f5 0 33%,#f5b83f 0 66%,#3fd19a 0);border:3px solid #fff}
+header nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+header nav a{color:#cfe0f2;text-decoration:none;padding:7px 12px;border-radius:8px;font-weight:600}
+header nav a.on,header nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+header select{padding:6px 8px;border-radius:8px;border:0;font:inherit}
+.demo{background:#fff4d6;color:#6b4a00;text-align:center;padding:6px 12px;font-size:13px}
+main{max-width:1200px;margin:0 auto;padding:20px}
+h1{font-size:22px;margin:4px 0 16px}
+h2{font-size:17px;margin:0 0 12px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.kpi .v{font-size:28px;font-weight:700}
+.kpi .l{color:var(--muted);font-size:13px}
+.kpi.warn .v{color:var(--warn)} .kpi.bad .v{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.bars .b{display:grid;grid-template-columns:120px 1fr 36px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.bars .track{background:#edf1f6;border-radius:6px;height:14px;overflow:hidden}
+.bars .fill{background:var(--brand2);height:100%;border-radius:6px}
+.bars .n{text-align:left;font-variant-numeric:tabular-nums;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th{color:var(--muted);font-weight:600;font-size:13px;background:#f8fafc;position:sticky;top:0}
+td.num,th.num{text-align:left;font-variant-numeric:tabular-nums;direction:ltr}
+.tbl{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px;background:#fff}
+.tag{display:inline-block;padding:1px 9px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-ok{background:#e3f5ea;color:var(--ok)} .t-warn{background:#fff1dc;color:var(--warn)} .t-bad{background:#fde6e6;color:var(--bad)} .t-info{background:#e3effa;color:var(--brand2)} .t-mute{background:#eef1f5;color:var(--muted)}
+button,.btn{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+button:hover{border-color:#b9c4d2}
+button.pri{background:var(--brand2);border-color:var(--brand2);color:#fff}
+button.pri:hover{background:var(--brand)}
+button.sm{padding:3px 9px;font-size:13px}
+button.danger{color:var(--bad)}
+input,select,textarea{font:inherit;padding:7px 10px;border:1px solid #cfd7e2;border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #9cc9ee;border-color:var(--brand2)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters input[type=search]{min-width:220px}
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(10,20,35,.45)}
+dialog form{padding:20px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.fg label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
+.fg .full{grid-column:1/-1}
+.hint{font-size:12px;color:var(--muted);font-weight:400}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:8px}
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.evc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px;cursor:pointer}
+.evc:hover{border-color:var(--brand2)}
+.evc .d{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+.tabs a{padding:8px 14px;text-decoration:none;color:var(--muted);font-weight:600;border-bottom:3px solid transparent}
+.tabs a.on{color:var(--brand);border-color:var(--brand2)}
+.tin{width:78px;text-align:center;direction:ltr;padding:4px 6px}
+.empty{color:var(--muted);text-align:center;padding:24px}
+.muted{color:var(--muted)}
+.pos{font-weight:700;width:36px}
+.medal1{color:#b8860b}.medal2{color:#7d7d7d}.medal3{color:#a0522d}
+@media print{header,.demo,.noprint,button{display:none!important}main{padding:0}.card{border:0}.tbl{max-height:none;border:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="mark"></span>الاتحاد المصري للترايثلون</div>
+  <nav id="nav"></nav>
+  <label style="font-size:13px">الدخول كـ:
+    <select id="roleSel" onchange="setRole(this.value)"></select>
+  </label>
+</header>
+<div class="demo">نموذج تجريبي — كل البيانات وهمية ومتخزنة في المتصفح بس. <a href="#" onclick="resetDemo();return false">رجّع البيانات التجريبية</a></div>
+<main id="app"></main>
+<footer style="text-align:center;color:var(--muted);font-size:13px;padding:18px 12px 28px">تصميم وتنفيذ: د. ندى الشناوي</footer>
+
+<div id="toast" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#18212f;color:#fff;padding:10px 18px;border-radius:10px;display:none;z-index:99"></div>
+<dialog id="dlg"><form method="dialog" id="dlgForm" onsubmit="return false"></form></dialog>
+
+<script>
+/* ================= ثوابت ================= */
+const KEY = 'etf_proto_v1';
+const TODAY = new Date(); TODAY.setHours(0,0,0,0);
+const TYPES = {
+  tri:  {name:'ترايثلون',  seg:[['s1','سباحة'],['t1','T1'],['s2','عجل'],['t2','T2'],['s3','جري']]},
+  du:   {name:'دوثلون',    seg:[['s1','جري 1'],['t1','T1'],['s2','عجل'],['t2','T2'],['s3','جري 2']]},
+  aqua: {name:'أكواثلون',  seg:[['s1','سباحة'],['t1','T1'],['s3','جري']]},
+  abike:{name:'أكوابايك',  seg:[['s1','سباحة'],['t1','T1'],['s2','عجل']]},
+};
+const DIST = ['أطفال','سوبر سبرينت','سبرينت','أوليمبي','مسافات طويلة'];
+const EV_STATUS = {soon:['قريبًا','t-mute'],open:['التسجيل مفتوح','t-ok'],closed:['التسجيل مقفول','t-warn'],done:['انتهت','t-info']};
+const P_STATUS = {approved:['معتمد','t-ok'],pending:['قيد المراجعة','t-warn'],rejected:['مرفوض','t-bad']};
+const CATS = ['تحت 10','10-11','12-13','14-15','ناشئين 16-17','شباب 18-19','تحت 23','عمومي 24-39','ماسترز 40+'];
+const POINTS = [100,85,75,65,55,50,45,40,35,30];
+const FINISH_POINTS = 20;
+
+/* ================= أدوات ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = p => p + Math.random().toString(36).slice(2,9);
+const byId = (arr,id) => arr.find(x => x.id === id);
+const fmtDate = d => d ? new Date(d+'T00:00:00').toLocaleDateString('ar-EG',{year:'numeric',month:'short',day:'numeric'}) : '—';
+const daysTo = d => Math.round((new Date(d+'T00:00:00') - TODAY)/864e5);
+function ageCat(dob, year){
+  const a = year - Number(dob.slice(0,4));
+  if (a < 10) return CATS[0]; if (a <= 11) return CATS[1]; if (a <= 13) return CATS[2];
+  if (a <= 15) return CATS[3]; if (a <= 17) return CATS[4]; if (a <= 19) return CATS[5];
+  if (a <= 23) return CATS[6]; if (a <= 39) return CATS[7]; return CATS[8];
+}
+const gName = g => g === 'M' ? 'ذكور' : 'إناث';
+function parseT(s){
+  s = String(s||'').trim(); if (!s) return null;
+  if (!/^\d{1,2}(:\d{1,2}){0,2}$/.test(s)) return NaN;
+  return s.split(':').map(Number).reduce((a,b) => a*60+b, 0);
+}
+function fmtT(sec){
+  if (sec == null || isNaN(sec)) return '';
+  const h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s = sec%60;
+  const p = n => String(n).padStart(2,'0');
+  return h ? `${h}:${p(m)}:${p(s)}` : `${m}:${p(s)}`;
+}
+/* الرقم القومي المصري: 1 قرن + YYMMDD + 2 محافظة + 4 تسلسل (الرقم 13 فردي = ذكر) + 1 تحقق */
+function parseNID(n){
+  if (!/^[23]\d{13}$/.test(n)) return null;
+  const y = (n[0]==='2'?1900:2000) + Number(n.slice(1,3)), m = n.slice(3,5), d = n.slice(5,7);
+  const dob = `${y}-${m}-${d}`;
+  if (isNaN(new Date(dob+'T00:00:00')) || +m<1 || +m>12 || +d<1 || +d>31) return null;
+  return {dob, gender: Number(n[12]) % 2 ? 'M' : 'F'};
+}
+function medTag(d){
+  if (!d) return '<span class="tag t-bad">مفيش</span>';
+  const n = daysTo(d);
+  if (n < 0) return `<span class="tag t-bad">منتهي</span>`;
+  if (n <= 30) return `<span class="tag t-warn">ينتهي خلال ${n} يوم</span>`;
+  return `<span class="tag t-ok">ساري لـ ${fmtDate(d)}</span>`;
+}
+function toast(m){ const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 2600); }
+function ask(msg, fn){
+  openDlg(`<h2>تأكيد</h2><p>${esc(msg)}</p><div class="row"><button class="pri" id="askYes">أيوه</button><button onclick="closeDlg()">لأ</button></div>`);
+  $('#askYes').onclick = () => { closeDlg(); fn(); };
+}
+async function csv(name, rows){
+  const body = rows.map(r => r.map(c => String(c??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n');
+  try { await navigator.clipboard.writeText(body); toast('اتنسخ ' + (rows.length-1) + ' صف — الصقه في Excel أو Google Sheets'); }
+  catch(e){ openDlg(`<h2>انسخ الجدول</h2><textarea style="width:100%;height:240px;direction:rtl" readonly>${esc(body)}</textarea><div class="row"><button onclick="closeDlg()">قفل</button></div>`); }
+}
+
+/* ================= بيانات تجريبية ================= */
+function seed(){
+  let s = 20261216; const rnd = () => (s = (s*1103515245 + 12345) % 2147483648) / 2147483648;
+  const pick = a => a[Math.floor(rnd()*a.length)];
+  const ri = (a,b) => a + Math.floor(rnd()*(b-a+1));
+  const clubs = [
+    ['نادي النيل الرياضي (تجريبي)','القاهرة'],['نادي الشروق (تجريبي)','القاهرة'],['نادي البحر (تجريبي)','الإسكندرية'],
+    ['نادي القناة (تجريبي)','الإسماعيلية'],['أكاديمية الأبطال (تجريبي)','الجيزة'],['نادي الصعيد (تجريبي)','أسيوط'],
+  ].map(([name,city],i) => ({id:'c'+(i+1), name, city, contact:'01'+ri(0,2)+String(ri(10000000,99999999))}));
+  const mN = ['محمد','أحمد','عمر','يوسف','مصطفى','كريم','زياد','مازن','حسن','آدم','سيف','علي'];
+  const fN = ['مريم','نور','فرح','جنى','سلمى','ملك','هنا','ليلى','رنا','ياسمين','تاليا','حبيبة'];
+  const last = ['السيد','عبد الله','حسن','الشريف','منصور','فؤاد','رشاد','كامل','سالم','عادل','نصار','زكي'];
+  const players = [];
+  for (let i=0;i<54;i++){
+    const g = rnd() < .55 ? 'M' : 'F';
+    const y = rnd() < .85 ? ri(2009,2018) : ri(1982,2004);
+    const m = String(ri(1,12)).padStart(2,'0'), d = String(ri(1,28)).padStart(2,'0');
+    const nid = (y<2000?'2':'3') + String(y).slice(2) + m + d + '01' + String(ri(100,999)) + (g==='M'?pick([1,3,5,7,9]):pick([2,4,6,8])) + ri(1,9);
+    const medM = ri(-2,11), md = new Date(2026, 11 + medM, ri(1,28));
+    players.push({
+      id:'p'+(i+1), name:(g==='M'?pick(mN):pick(fN))+' '+pick(mN)+' '+pick(last), nid, dob:`${y}-${m}-${d}`, gender:g,
+      clubId: clubs[i % clubs.length].id, phone:'01'+ri(0,2)+String(ri(10000000,99999999)),
+      medicalUntil: md.toISOString().slice(0,10),
+      licenseNo:'ETF-'+(2026)+'-'+String(i+1).padStart(4,'0'),
+      status: i >= 48 ? 'pending' : 'approved', createdAt:'2026-0'+ri(1,9)+'-15'
+    });
+  }
+  // أول بطولة اتعملت لازم كل المشاركين فيها كان الكشف ساري وقتها
+  const events = [
+    {id:'e1',name:'بطولة الجمهورية للترايثلون — المرحلة الأولى',date:'2026-10-17',city:'العين السخنة',type:'tri',dist:'سبرينت',status:'done'},
+    {id:'e2',name:'بطولة الأكواثلون الشتوية',date:'2027-01-23',city:'القاهرة',type:'aqua',dist:'سوبر سبرينت',status:'open'},
+    {id:'e3',name:'بطولة الجمهورية للترايثلون — المرحلة الثانية',date:'2027-03-13',city:'الإسكندرية',type:'tri',dist:'سبرينت',status:'soon'},
+  ];
+  const entries = [];
+  const ap = players.filter(p => p.status==='approved');
+  ap.slice(0,34).forEach((p,i) => {
+    const age = 2026 - +p.dob.slice(0,4), k = age < 12 ? 1.35 : age < 16 ? 1.15 : 1;
+    const e = {id:uid('x'), eventId:'e1', playerId:p.id, bib:101+i,
+      s1:Math.round(ri(560,820)*k), t1:ri(45,100), s2:Math.round(ri(1750,2500)*k), t2:ri(30,75), s3:Math.round(ri(1080,1600)*k), flag:''};
+    if (i===7 || i===22){ e.flag='DNF'; e.s3=null; e.t2=null; }
+    if (i===30){ e.flag='DNS'; e.s1=e.t1=e.s2=e.t2=e.s3=null; }
+    entries.push(e);
+  });
+  ap.slice(10,28).forEach((p,i) => entries.push({id:uid('x'),eventId:'e2',playerId:p.id,bib:101+i,s1:null,t1:null,s2:null,t2:null,s3:null,flag:''}));
+  return {clubs, players, events, entries};
+}
+
+/* ================= الحالة ================= */
+let db, role;
+function load(){
+  try { db = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+  if (!db || !db.players) { db = seed(); save(); }
+  try { role = JSON.parse(localStorage.getItem(KEY+'_role')); } catch(e) {}
+  if (!role || (role.type==='club' && !byId(db.clubs, role.clubId))) role = {type:'fed'};
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) {} }
+function resetDemo(){ ask('هترجع كل البيانات التجريبية الأصلية وتمسح أي تعديل. متأكد؟', () => { db = seed(); save(); setRole('fed'); toast('رجعت البيانات التجريبية'); }); }
+const isFed = () => role.type === 'fed';
+const myPlayers = () => isFed() ? db.players : db.players.filter(p => p.clubId === role.clubId);
+function setRole(v){
+  role = v === 'fed' ? {type:'fed'} : {type:'club', clubId:v};
+  try { localStorage.setItem(KEY+'_role', JSON.stringify(role)); } catch(e) {}
+  if (!isFed() && location.hash.startsWith('#clubs')) location.hash = '#dashboard';
+  render();
+}
+
+/* ================= الحسابات ================= */
+function eventYear(ev){ return Number(ev.date.slice(0,4)); }
+function entryTotal(e, ev){
+  if (e.flag) return null;
+  let t = 0;
+  for (const [k] of TYPES[ev.type].seg){ if (e[k] == null || isNaN(e[k])) return null; t += e[k]; }
+  return t;
+}
+/* ترتيب النتائج: overall أو حسب الفئة والنوع */
+function results(ev){
+  const year = eventYear(ev);
+  const rows = db.entries.filter(e => e.eventId === ev.id).map(e => {
+    const p = byId(db.players, e.playerId) || {name:'(لاعب محذوف)',dob:'2000-01-01',gender:'M'};
+    return {e, p, club: byId(db.clubs, p.clubId), cat: ageCat(p.dob, year), total: entryTotal(e, ev)};
+  });
+  const fin = rows.filter(r => r.total != null).sort((a,b) => a.total - b.total);
+  const grp = {};
+  fin.forEach(r => {
+    const k = r.p.gender + '|' + r.cat; grp[k] = (grp[k]||0) + 1;
+    r.catPos = grp[k];
+    r.points = POINTS[r.catPos-1] ?? FINISH_POINTS;
+  });
+  const gpos = {M:0,F:0}; fin.forEach(r => r.genderPos = ++gpos[r.p.gender]);
+  return {rows, fin};
+}
+function standings(year){
+  const map = {};
+  db.events.filter(ev => ev.status==='done' && eventYear(ev)===year).forEach(ev => {
+    results(ev).fin.forEach(r => {
+      const m = map[r.p.id] ||= {p:r.p, pts:0, n:0, best:null};
+      m.pts += r.points; m.n++;
+      if (m.best == null || r.catPos < m.best) m.best = r.catPos;
+    });
+  });
+  return Object.values(map).map(m => ({...m, cat: ageCat(m.p.dob, year), club: byId(db.clubs, m.p.clubId)}));
+}
+
+/* ================= العرض ================= */
+let pendingFilter = '';
+const PAGES = [['dashboard','الرئيسية'],['players','اللاعبين'],['clubs','الأندية',true],['events','البطولات'],['rankings','التصنيف']];
+function render(){
+  const h = location.hash.slice(1) || 'dashboard';
+  const [page, arg, tab] = h.split('/');
+  $('#nav').innerHTML = PAGES.filter(p => !p[2] || isFed()).map(([k,l]) => `<a href="#${k}" class="${(page===k||(page==='event'&&k==='events'))?'on':''}">${l}</a>`).join('');
+  $('#roleSel').innerHTML = `<option value="fed">إدارة الاتحاد</option>` + db.clubs.map(c => `<option value="${c.id}">مسؤول: ${esc(c.name)}</option>`).join('');
+  $('#roleSel').value = isFed() ? 'fed' : role.clubId;
+  const app = $('#app');
+  if (page==='players') app.innerHTML = vPlayers();
+  else if (page==='clubs' && isFed()) app.innerHTML = vClubs();
+  else if (page==='events') app.innerHTML = vEvents();
+  else if (page==='event' && byId(db.events,arg)) app.innerHTML = vEvent(byId(db.events,arg), tab || 'list');
+  else if (page==='rankings') app.innerHTML = vRankings();
+  else app.innerHTML = vDashboard();
+  if (document.getElementById('pBody')) { if (pendingFilter) { $('#fStatus').value = pendingFilter; pendingFilter = ''; } filterPlayers(); }
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', render);
+
+function bars(obj, order){
+  const keys = order || Object.keys(obj).sort((a,b) => obj[b]-obj[a]);
+  const max = Math.max(1, ...keys.map(k => obj[k]||0));
+  return `<div class="bars">${keys.map(k => `<div class="b"><span>${esc(k)}</span><div class="track"><div class="fill" style="width:${(obj[k]||0)/max*100}%"></div></div><span class="n">${obj[k]||0}</span></div>`).join('')}</div>`;
+}
+
+function vDashboard(){
+  const ps = myPlayers(), ap = ps.filter(p => p.status==='approved');
+  const pend = ps.filter(p => p.status==='pending').length;
+  const medBad = ap.filter(p => !p.medicalUntil || daysTo(p.medicalUntil) < 0).length;
+  const medSoon = ap.filter(p => p.medicalUntil && daysTo(p.medicalUntil) >= 0 && daysTo(p.medicalUntil) <= 30).length;
+  const up = db.events.filter(e => e.status!=='done' && daysTo(e.date) >= 0).sort((a,b) => a.date.localeCompare(b.date));
+  const year = TODAY.getFullYear();
+  const byCat = {}; ap.forEach(p => { const c = ageCat(p.dob, year); byCat[c] = (byCat[c]||0)+1; });
+  const byClub = {}; if (isFed()) ap.forEach(p => { const c = byId(db.clubs,p.clubId)?.name || '—'; byClub[c] = (byClub[c]||0)+1; });
+  const m = ap.filter(p => p.gender==='M').length;
+  const title = isFed() ? 'لوحة متابعة الاتحاد' : 'لوحة متابعة ' + esc(byId(db.clubs, role.clubId).name);
+  return `<h1>${title}</h1>
+  <div class="kpis">
+    <div class="kpi"><div class="v">${ap.length}</div><div class="l">لاعب معتمد · ${m} ذكور / ${ap.length-m} إناث</div></div>
+    <div class="kpi ${pend?'warn':''}"><div class="v">${pend}</div><div class="l">طلب تسجيل قيد المراجعة</div></div>
+    ${isFed()?`<div class="kpi"><div class="v">${db.clubs.length}</div><div class="l">نادي مسجل</div></div>`:''}
+    <div class="kpi ${medBad?'bad':''}"><div class="v">${medBad}</div><div class="l">كشف طبي منتهي</div></div>
+    <div class="kpi ${medSoon?'warn':''}"><div class="v">${medSoon}</div><div class="l">كشف طبي هيخلص خلال 30 يوم</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>اللاعبين المعتمدين حسب الفئة العمرية (${year})</h2>${bars(byCat, CATS.filter(c => byCat[c]))}</div>
+    ${isFed()?`<div class="card"><h2>اللاعبين المعتمدين حسب النادي</h2>${bars(byClub)}</div>`:''}
+    <div class="card"><h2>البطولات الجاية</h2>${up.length ? `<table>${up.map(e => {
+      const n = db.entries.filter(x => x.eventId===e.id && (isFed() || byId(db.players,x.playerId)?.clubId===role.clubId)).length;
+      return `<tr><td><a href="#event/${e.id}">${esc(e.name)}</a><div class="muted" style="font-size:12px">${fmtDate(e.date)} · ${esc(e.city)} · بعد ${daysTo(e.date)} يوم</div></td><td><span class="tag ${EV_STATUS[e.status][1]}">${EV_STATUS[e.status][0]}</span></td><td class="num">${n} مسجل</td></tr>`;}).join('')}</table>` : '<div class="empty">مفيش بطولات جاية</div>'}</div>
+    ${pend && isFed() ? `<div class="card"><h2>محتاج قرارك</h2><p>${pend} طلب تسجيل لاعب مستني الاعتماد.</p><button class="pri" onclick="pendingFilter='pending';location.hash='#players'">راجع الطلبات</button></div>`:''}
+  </div>`;
+}
+
+/* ---------- اللاعبين ---------- */
+function vPlayers(){
+  return `<div class="row"><h1>اللاعبين</h1><span class="sp"></span>
+    <button onclick="exportPlayers()">نسخ لإكسيل</button>
+    <button class="pri" onclick="playerForm()">+ تسجيل لاعب</button></div>
+  <div class="filters">
+    <input type="search" id="fQ" placeholder="بحث بالاسم أو الرقم القومي أو الرخصة" oninput="filterPlayers()">
+    ${isFed()?`<select id="fClub" onchange="filterPlayers()"><option value="">كل الأندية</option>${db.clubs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>`:''}
+    <select id="fG" onchange="filterPlayers()"><option value="">الكل</option><option value="M">ذكور</option><option value="F">إناث</option></select>
+    <select id="fCat" onchange="filterPlayers()"><option value="">كل الفئات</option>${CATS.map(c=>`<option>${c}</option>`).join('')}</select>
+    <select id="fStatus" onchange="filterPlayers()"><option value="">كل الحالات</option>${Object.entries(P_STATUS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select>
+    <select id="fMed" onchange="filterPlayers()"><option value="">الكشف الطبي: الكل</option><option value="bad">منتهي</option><option value="soon">هيخلص قريب</option></select>
+  </div>
+  <div class="muted" id="pCount" style="font-size:13px;margin-bottom:6px"></div>
+  <div class="tbl"><table><thead><tr><th>رقم الرخصة</th><th>الاسم</th><th>النوع</th><th>الفئة (${TODAY.getFullYear()})</th>${isFed()?'<th>النادي</th>':''}<th>الكشف الطبي</th><th>الحالة</th><th></th></tr></thead><tbody id="pBody"></tbody></table></div>`;
+}
+function filterPlayers(){
+  const q = ($('#fQ')?.value||'').trim(), club = $('#fClub')?.value, g = $('#fG').value, cat = $('#fCat').value, st = $('#fStatus').value, med = $('#fMed').value;
+  const y = TODAY.getFullYear();
+  const list = myPlayers().filter(p =>
+    (!q || p.name.includes(q) || p.nid.includes(q) || (p.licenseNo||'').includes(q)) &&
+    (!club || p.clubId===club) && (!g || p.gender===g) && (!cat || ageCat(p.dob,y)===cat) && (!st || p.status===st) &&
+    (!med || (med==='bad' ? (!p.medicalUntil || daysTo(p.medicalUntil)<0) : (p.medicalUntil && daysTo(p.medicalUntil)>=0 && daysTo(p.medicalUntil)<=30)))
+  ).sort((a,b) => (a.status==='pending'?0:1)-(b.status==='pending'?0:1) || a.name.localeCompare(b.name,'ar'));
+  $('#pCount').textContent = `${list.length} لاعب`;
+  $('#pBody').innerHTML = list.length ? list.map(p => `<tr>
+    <td class="num">${esc(p.licenseNo||'—')}</td>
+    <td>${esc(p.name)}</td><td>${gName(p.gender)}</td><td>${ageCat(p.dob,y)}</td>
+    ${isFed()?`<td>${esc(byId(db.clubs,p.clubId)?.name||'—')}</td>`:''}
+    <td>${medTag(p.medicalUntil)}</td>
+    <td><span class="tag ${P_STATUS[p.status][1]}">${P_STATUS[p.status][0]}</span></td>
+    <td style="white-space:nowrap">
+      ${isFed() && p.status!=='approved' ? `<button class="sm pri" onclick="setPStatus('${p.id}','approved')">اعتماد</button>`:''}
+      ${isFed() && p.status==='pending' ? `<button class="sm danger" onclick="setPStatus('${p.id}','rejected')">رفض</button>`:''}
+      <button class="sm" onclick="playerForm('${p.id}')">تعديل</button>
+    </td></tr>`).join('') : `<tr><td colspan="8" class="empty">مفيش نتايج</td></tr>`;
+}
+function setPStatus(id, st){
+  const p = byId(db.players, id);
+  p.status = st;
+  if (st==='approved' && !p.licenseNo){
+    const y = TODAY.getFullYear(), n = db.players.filter(x => (x.licenseNo||'').startsWith(`ETF-${y}-`)).length + 1;
+    p.licenseNo = `ETF-${y}-${String(n).padStart(4,'0')}`;
+  }
+  save(); filterPlayers();
+}
+function playerForm(id){
+  const p = id ? byId(db.players,id) : {name:'',nid:'',dob:'',gender:'M',clubId:isFed()?db.clubs[0]?.id:role.clubId,phone:'',medicalUntil:''};
+  const canClub = isFed();
+  openDlg(`<h2>${id?'تعديل بيانات لاعب':'تسجيل لاعب جديد'}</h2>
+  <div class="fg">
+    <label class="full">الاسم رباعي<input id="iName" value="${esc(p.name)}" required></label>
+    <label class="full">الرقم القومي / رقم شهادة الميلاد<input id="iNid" value="${esc(p.nid)}" inputmode="numeric" maxlength="14" oninput="nidFill()"><span class="hint">14 رقم — تاريخ الميلاد والنوع بيتملوا لوحدهم</span></label>
+    <label>تاريخ الميلاد<input type="date" id="iDob" value="${esc(p.dob)}"></label>
+    <label>النوع<select id="iG"><option value="M">ذكر</option><option value="F">أنثى</option></select></label>
+    <label>النادي<select id="iClub" ${canClub?'':'disabled'}>${db.clubs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>
+    <label>موبايل (اللاعب أو ولي الأمر)<input id="iPhone" value="${esc(p.phone)}" inputmode="tel"></label>
+    <label>الكشف الطبي ساري لغاية<input type="date" id="iMed" value="${esc(p.medicalUntil)}"></label>
+    <label>الفئة<input id="iCat" disabled></label>
+  </div>
+  ${!isFed() && !id ? '<p class="hint">اللاعب هيتسجل «قيد المراجعة» لحد ما الاتحاد يعتمده.</p>':''}
+  <div class="err" id="iErr"></div>
+  <div class="row"><button class="pri" onclick="savePlayer('${id||''}')">حفظ</button><button onclick="closeDlg()">إلغاء</button>
+  <span class="sp"></span>${id && isFed()?`<button class="danger" onclick="delPlayer('${id}')">حذف</button>`:''}</div>`);
+  $('#iG').value = p.gender; $('#iClub').value = p.clubId;
+  $('#iDob').oninput = updCat; updCat();
+}
+function updCat(){ const d = $('#iDob').value; $('#iCat').value = d ? ageCat(d, TODAY.getFullYear()) : ''; }
+function nidFill(){
+  const n = $('#iNid').value.replace(/\D/g,''); $('#iNid').value = n;
+  const r = parseNID(n); if (r){ $('#iDob').value = r.dob; $('#iG').value = r.gender; updCat(); }
+}
+function savePlayer(id){
+  const v = {name:$('#iName').value.trim(), nid:$('#iNid').value.trim(), dob:$('#iDob').value, gender:$('#iG').value,
+    clubId:$('#iClub').value, phone:$('#iPhone').value.trim(), medicalUntil:$('#iMed').value};
+  const err = m => { $('#iErr').textContent = m; };
+  if (v.name.split(/\s+/).length < 3) return err('اكتب الاسم ثلاثي على الأقل.');
+  if (!parseNID(v.nid)) return err('الرقم القومي لازم يكون 14 رقم صحيح.');
+  if (!v.dob) return err('تاريخ الميلاد مطلوب.');
+  if (db.players.some(p => p.nid===v.nid && p.id!==id)) return err('الرقم القومي ده متسجل قبل كده.');
+  if (id) Object.assign(byId(db.players,id), v);
+  else db.players.push({...v, id:uid('p'), licenseNo:'', status:'pending', createdAt:TODAY.toISOString().slice(0,10)});
+  save(); closeDlg(); filterPlayers();
+}
+function delPlayer(id){
+  if (db.entries.some(e => e.playerId===id)) { $('#iErr').textContent = 'اللاعب ده ليه مشاركات في بطولات، مينفعش يتحذف. ممكن ترفضه بدل كده.'; return; }
+  ask('حذف اللاعب نهائيًا؟', () => { db.players = db.players.filter(p => p.id!==id); save(); filterPlayers(); toast('اتحذف'); });
+}
+function exportPlayers(){
+  const y = TODAY.getFullYear();
+  csv('players', [['رقم الرخصة','الاسم','الرقم القومي','تاريخ الميلاد','النوع','الفئة','النادي','الموبايل','الكشف الطبي','الحالة'],
+    ...myPlayers().map(p => [p.licenseNo,p.name,"'"+p.nid,p.dob,gName(p.gender),ageCat(p.dob,y),byId(db.clubs,p.clubId)?.name,p.phone,p.medicalUntil,P_STATUS[p.status][0]])]);
+}
+
+/* ---------- الأندية ---------- */
+function vClubs(){
+  return `<div class="row"><h1>الأندية</h1><span class="sp"></span><button class="pri" onclick="clubForm()">+ إضافة نادي</button></div>
+  <div class="tbl"><table><thead><tr><th>النادي</th><th>المحافظة</th><th>التواصل</th><th class="num">معتمد</th><th class="num">قيد المراجعة</th><th></th></tr></thead><tbody>
+  ${db.clubs.map(c => { const ps = db.players.filter(p => p.clubId===c.id);
+    return `<tr><td>${esc(c.name)}</td><td>${esc(c.city)}</td><td class="num">${esc(c.contact)}</td><td class="num">${ps.filter(p=>p.status==='approved').length}</td><td class="num">${ps.filter(p=>p.status==='pending').length}</td><td><button class="sm" onclick="clubForm('${c.id}')">تعديل</button></td></tr>`; }).join('')}
+  </tbody></table></div>`;
+}
+function clubForm(id){
+  const c = id ? byId(db.clubs,id) : {name:'',city:'',contact:''};
+  openDlg(`<h2>${id?'تعديل نادي':'إضافة نادي'}</h2><div class="fg">
+    <label class="full">اسم النادي<input id="cName" value="${esc(c.name)}"></label>
+    <label>المحافظة<input id="cCity" value="${esc(c.city)}"></label>
+    <label>رقم التواصل<input id="cContact" value="${esc(c.contact)}"></label></div>
+    <div class="err" id="cErr"></div>
+    <div class="row"><button class="pri" onclick="saveClub('${id||''}')">حفظ</button><button onclick="closeDlg()">إلغاء</button></div>`);
+}
+function saveClub(id){
+  const v = {name:$('#cName').value.trim(), city:$('#cCity').value.trim(), contact:$('#cContact').value.trim()};
+  if (!v.name) return $('#cErr').textContent = 'اسم النادي مطلوب.';
+  if (id) Object.assign(byId(db.clubs,id), v); else db.clubs.push({...v, id:uid('c')});
+  save(); closeDlg(); render();
+}
+
+/* ---------- البطولات ---------- */
+function vEvents(){
+  const evs = [...db.events].sort((a,b) => b.date.localeCompare(a.date));
+  return `<div class="row"><h1>البطولات</h1><span class="sp"></span>${isFed()?'<button class="pri" onclick="eventForm()">+ بطولة جديدة</button>':''}</div>
+  <div class="ev">${evs.map(e => `<div class="evc" onclick="location.hash='#event/${e.id}'">
+    <span class="tag ${EV_STATUS[e.status][1]}">${EV_STATUS[e.status][0]}</span>
+    <h2 style="margin:8px 0 4px">${esc(e.name)}</h2>
+    <div class="d">${fmtDate(e.date)} · ${esc(e.city)}</div>
+    <div class="d">${TYPES[e.type].name} · ${esc(e.dist)} · ${db.entries.filter(x=>x.eventId===e.id).length} مشارك</div></div>`).join('')}</div>`;
+}
+function eventForm(id){
+  const e = id ? byId(db.events,id) : {name:'',date:'',city:'',type:'tri',dist:'سبرينت',status:'soon'};
+  openDlg(`<h2>${id?'تعديل بطولة':'بطولة جديدة'}</h2><div class="fg">
+    <label class="full">اسم البطولة<input id="eName" value="${esc(e.name)}"></label>
+    <label>التاريخ<input type="date" id="eDate" value="${esc(e.date)}"></label>
+    <label>المكان<input id="eCity" value="${esc(e.city)}"></label>
+    <label>النوع<select id="eType">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.name}</option>`).join('')}</select></label>
+    <label>المسافة<select id="eDist">${DIST.map(d=>`<option>${d}</option>`).join('')}</select></label>
+    <label>الحالة<select id="eStatus">${Object.entries(EV_STATUS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></label></div>
+    <div class="err" id="eErr"></div>
+    <div class="row"><button class="pri" onclick="saveEvent('${id||''}')">حفظ</button><button onclick="closeDlg()">إلغاء</button></div>`);
+  $('#eType').value = e.type; $('#eDist').value = e.dist; $('#eStatus').value = e.status;
+}
+function saveEvent(id){
+  const v = {name:$('#eName').value.trim(), date:$('#eDate').value, city:$('#eCity').value.trim(), type:$('#eType').value, dist:$('#eDist').value, status:$('#eStatus').value};
+  if (!v.name || !v.date) return $('#eErr').textContent = 'الاسم والتاريخ مطلوبين.';
+  if (id) Object.assign(byId(db.events,id), v); else { id = uid('e'); db.events.push({...v, id}); }
+  save(); closeDlg(); location.hash = '#event/'+id; render();
+}
+
+function vEvent(ev, tab){
+  const tabs = [['list','قائمة المشاركين'],['results','النتائج']];
+  if (ev.status==='open') tabs.splice(1,0,['register', isFed()?'تسجيل لاعبين':'سجّل لاعبين ناديك']);
+  if (!tabs.some(t => t[0]===tab)) tab = 'list';
+  const body = tab==='register' ? vRegister(ev) : tab==='results' ? vResults(ev) : vStartList(ev);
+  return `<div class="row"><a href="#events" class="noprint">← البطولات</a></div>
+  <div class="row" style="margin-top:6px"><h1 style="margin-bottom:4px">${esc(ev.name)}</h1><span class="sp"></span>
+    ${isFed()?`<button class="noprint" onclick="eventForm('${ev.id}')">تعديل البطولة</button>`:''}</div>
+  <div class="muted" style="margin-bottom:12px">${fmtDate(ev.date)} · ${esc(ev.city)} · ${TYPES[ev.type].name} ${esc(ev.dist)} · <span class="tag ${EV_STATUS[ev.status][1]}">${EV_STATUS[ev.status][0]}</span></div>
+  <div class="tabs noprint">${tabs.map(([k,l]) => `<a href="#event/${ev.id}/${k}" class="${k===tab?'on':''}">${l}</a>`).join('')}</div>${body}`;
+}
+function vStartList(ev){
+  const year = eventYear(ev);
+  const rows = db.entries.filter(e => e.eventId===ev.id).map(e => ({e, p:byId(db.players,e.playerId)})).filter(r => r.p)
+    .filter(r => isFed() || r.p.clubId===role.clubId).sort((a,b) => a.e.bib - b.e.bib);
+  return `<div class="row noprint" style="margin-bottom:10px"><span class="muted">${rows.length} مشارك${isFed()?'':' من ناديك'}</span><span class="sp"></span>
+    
+    <button onclick="exportStart('${ev.id}')">نسخ لإكسيل</button></div>
+  <div class="tbl"><table><thead><tr><th class="num">رقم الصدر</th><th>الاسم</th><th>النوع</th><th>الفئة</th><th>النادي</th><th>رقم الرخصة</th>${ev.status==='open'?'<th class="noprint"></th>':''}</tr></thead><tbody>
+  ${rows.length ? rows.map(r => `<tr><td class="num"><b>${r.e.bib}</b></td><td>${esc(r.p.name)}</td><td>${gName(r.p.gender)}</td><td>${ageCat(r.p.dob,year)}</td><td>${esc(byId(db.clubs,r.p.clubId)?.name||'')}</td><td class="num">${esc(r.p.licenseNo)}</td>
+    ${ev.status==='open'?`<td class="noprint"><button class="sm danger" onclick="unregister('${r.e.id}','${ev.id}')">إلغاء التسجيل</button></td>`:''}</tr>`).join('') : '<tr><td colspan="7" class="empty">لسه مفيش حد متسجل</td></tr>'}
+  </tbody></table></div>`;
+}
+function exportStart(evId){
+  const ev = byId(db.events, evId), year = eventYear(ev);
+  const rows = db.entries.filter(e => e.eventId===evId).map(e => ({e, p:byId(db.players,e.playerId)})).filter(r => r.p && (isFed() || r.p.clubId===role.clubId)).sort((a,b) => a.e.bib-b.e.bib);
+  csv('start-list', [['رقم الصدر','الاسم','النوع','الفئة','النادي','رقم الرخصة'], ...rows.map(r => [r.e.bib,r.p.name,gName(r.p.gender),ageCat(r.p.dob,year),byId(db.clubs,r.p.clubId)?.name,r.p.licenseNo])]);
+}
+function eligibility(p, ev){
+  if (p.status!=='approved') return 'مش معتمد';
+  if (!p.medicalUntil || p.medicalUntil < ev.date) return 'الكشف الطبي مش ساري يوم البطولة';
+  if (db.entries.some(e => e.eventId===ev.id && e.playerId===p.id)) return 'متسجل بالفعل';
+  return '';
+}
+function vRegister(ev){
+  const year = eventYear(ev);
+  const ps = myPlayers().map(p => ({p, why: eligibility(p, ev)})).filter(r => r.why!=='متسجل بالفعل')
+    .sort((a,b) => (a.why?1:0)-(b.why?1:0) || a.p.name.localeCompare(b.p.name,'ar'));
+  return `<p class="muted">اختار اللاعبين وبعدين دوس «تسجيل». النظام بيمنع تلقائي أي لاعب مش معتمد أو كشفه الطبي مش ساري يوم البطولة.</p>
+  <div class="row" style="margin-bottom:10px"><button class="pri" onclick="registerSel('${ev.id}')">تسجيل المختارين</button>
+  <label><input type="checkbox" onchange="document.querySelectorAll('.rchk:not(:disabled)').forEach(c=>c.checked=this.checked)"> اختار الكل</label></div>
+  <div class="tbl"><table><thead><tr><th></th><th>الاسم</th><th>النوع</th><th>الفئة</th>${isFed()?'<th>النادي</th>':''}<th>الأهلية</th></tr></thead><tbody>
+  ${ps.length ? ps.map(({p,why}) => `<tr><td><input type="checkbox" class="rchk" value="${p.id}" ${why?'disabled':''}></td><td>${esc(p.name)}</td><td>${gName(p.gender)}</td><td>${ageCat(p.dob,year)}</td>
+    ${isFed()?`<td>${esc(byId(db.clubs,p.clubId)?.name||'')}</td>`:''}<td>${why?`<span class="tag t-bad">${why}</span>`:'<span class="tag t-ok">مؤهل</span>'}</td></tr>`).join('') : '<tr><td colspan="6" class="empty">كل اللاعبين متسجلين</td></tr>'}
+  </tbody></table></div>`;
+}
+function registerSel(evId){
+  const ids = [...document.querySelectorAll('.rchk:checked')].map(c => c.value);
+  if (!ids.length) return toast('اختار لاعب واحد على الأقل.');
+  let bib = Math.max(100, ...db.entries.filter(e => e.eventId===evId).map(e => e.bib));
+  ids.forEach(pid => db.entries.push({id:uid('x'), eventId:evId, playerId:pid, bib:++bib, s1:null,t1:null,s2:null,t2:null,s3:null, flag:''}));
+  save(); toast(`اتسجل ${ids.length} لاعب.`); location.hash = `#event/${evId}/list`;
+}
+function unregister(entryId, evId){
+  ask('إلغاء تسجيل اللاعب من البطولة؟', () => { db.entries = db.entries.filter(e => e.id!==entryId); save(); render(); });
+}
+
+let resView = 'cat';
+function vResults(ev){
+  const {rows} = results(ev);
+  const seg = TYPES[ev.type].seg;
+  const editable = isFed();
+  if (!rows.length) return '<div class="empty">مفيش مشاركين في البطولة دي.</div>';
+  const show = rows.filter(r => isFed() || r.p.clubId===role.clubId);
+  const sortFn = (a,b) => (a.total==null)-(b.total==null) || (a.total??0)-(b.total??0) || a.e.bib-b.e.bib;
+  const row = (r, pos) => `<tr>
+    <td class="pos ${pos<=3&&r.total!=null?'medal'+pos:''}">${r.total!=null?pos:'—'}</td>
+    <td class="num">${r.e.bib}</td><td>${esc(r.p.name)}</td><td>${esc(r.club?.name||'')}</td>
+    ${seg.map(([k]) => editable ? `<td class="num"><input class="tin" data-e="${r.e.id}" data-k="${k}" value="${fmtT(r.e[k])}" placeholder="mm:ss"></td>` : `<td class="num">${fmtT(r.e[k])}</td>`).join('')}
+    <td class="num"><b>${r.total!=null?fmtT(r.total):''}</b></td>
+    <td>${editable ? `<select data-e="${r.e.id}" data-k="flag">${['','DNF','DNS','DSQ'].map(f=>`<option ${r.e.flag===f?'selected':''}>${f}</option>`).join('')}</select>` : (r.e.flag?`<span class="tag t-bad">${r.e.flag}</span>`:'')}</td>
+    <td class="num">${r.points??''}</td></tr>`;
+  const head = `<thead><tr><th>#</th><th class="num">صدر</th><th>الاسم</th><th>النادي</th>${seg.map(s=>`<th class="num">${s[1]}</th>`).join('')}<th class="num">الإجمالي</th><th>حالة</th><th class="num">نقاط</th></tr></thead>`;
+  let tables = '';
+  if (resView==='cat'){
+    const groups = {};
+    show.forEach(r => (groups[r.p.gender+'|'+r.cat] ||= []).push(r));
+    const keys = Object.keys(groups).sort((a,b) => a[0].localeCompare(b[0]) || CATS.indexOf(a.slice(2)) - CATS.indexOf(b.slice(2)));
+    tables = keys.map(k => { const g = groups[k].sort(sortFn);
+      return `<div class="card"><h2>${k.slice(2)} — ${gName(k[0])}</h2><div class="tbl"><table>${head}<tbody>${g.map(r => row(r, r.catPos)).join('')}</tbody></table></div></div>`; }).join('');
+  } else {
+    tables = ['M','F'].map(gd => { const g = show.filter(r => r.p.gender===gd).sort(sortFn); if (!g.length) return '';
+      return `<div class="card"><h2>الترتيب العام — ${gName(gd)}</h2><div class="tbl"><table>${head}<tbody>${g.map(r => row(r, r.genderPos)).join('')}</tbody></table></div></div>`; }).join('');
+  }
+  return `<div class="row noprint" style="margin-bottom:12px">
+    <select onchange="resView=this.value;render()"><option value="cat" ${resView==='cat'?'selected':''}>حسب الفئة العمرية</option><option value="all" ${resView==='all'?'selected':''}>الترتيب العام</option></select>
+    <span class="sp"></span>
+    ${editable?`<span class="hint">اكتب الأزمنة بالشكل mm:ss أو h:mm:ss</span><button class="pri" onclick="saveResults('${ev.id}')">حفظ النتائج</button>`:''}
+    <button onclick="exportResults('${ev.id}')">نسخ لإكسيل</button></div>
+  <div class="err" id="rErr"></div>${tables}
+  <p class="hint">النقاط: ${POINTS.join('، ')} للمراكز من 1 لـ 10 في كل فئة، و${FINISH_POINTS} نقطة لأي حد يكمّل السباق.</p>`;
+}
+function saveResults(evId){
+  const bad = [];
+  document.querySelectorAll('[data-e]').forEach(el => {
+    const e = byId(db.entries, el.dataset.e), k = el.dataset.k;
+    if (k==='flag') { e.flag = el.value; return; }
+    const v = parseT(el.value);
+    if (Number.isNaN(v)) { bad.push(el.value); el.style.borderColor = 'var(--bad)'; return; }
+    e[k] = v;
+  });
+  if (bad.length) { $('#rErr').textContent = 'في أزمنة مكتوبة غلط: ' + bad.join(' ، ') + ' — اكتبها mm:ss'; save(); return; }
+  save(); render(); toast('النتائج اتحفظت');
+}
+function exportResults(evId){
+  const ev = byId(db.events, evId), seg = TYPES[ev.type].seg;
+  const {rows} = results(ev);
+  csv('results', [['مركز الفئة','الفئة','النوع','رقم الصدر','الاسم','النادي',...seg.map(s=>s[1]),'الإجمالي','حالة','نقاط'],
+    ...rows.filter(r => isFed() || r.p.clubId===role.clubId).sort((a,b) => a.p.gender.localeCompare(b.p.gender) || CATS.indexOf(a.cat)-CATS.indexOf(b.cat) || (a.catPos??999)-(b.catPos??999))
+      .map(r => [r.catPos??'',r.cat,gName(r.p.gender),r.e.bib,r.p.name,r.club?.name,...seg.map(([k])=>fmtT(r.e[k])),fmtT(r.total),r.e.flag,r.points??''])]);
+}
+
+/* ---------- التصنيف ---------- */
+let rkYear = null, rkG = 'M';
+function vRankings(){
+  const years = [...new Set(db.events.filter(e=>e.status==='done').map(eventYear))].sort((a,b)=>b-a);
+  if (!years.length) return '<h1>التصنيف</h1><div class="empty">مفيش بطولات خلصت لسه.</div>';
+  if (!years.includes(rkYear)) rkYear = years[0];
+  const st = standings(rkYear).filter(s => s.p.gender===rkG && (isFed() || s.p.clubId===role.clubId));
+  const groups = {}; st.forEach(s => (groups[s.cat] ||= []).push(s));
+  const clubPts = {}; standings(rkYear).forEach(s => { const c = s.club?.name||'—'; clubPts[c] = (clubPts[c]||0) + s.pts; });
+  return `<div class="row"><h1>التصنيف العام للموسم</h1><span class="sp"></span>
+    <select onchange="rkYear=+this.value;render()">${years.map(y=>`<option ${y===rkYear?'selected':''}>${y}</option>`).join('')}</select>
+    <select onchange="rkG=this.value;render()"><option value="M" ${rkG==='M'?'selected':''}>ذكور</option><option value="F" ${rkG==='F'?'selected':''}>إناث</option></select></div>
+  <div class="grid2">${CATS.filter(c => groups[c]).map(c => `<div class="card"><h2>${c} — ${gName(rkG)}</h2><table><thead><tr><th>#</th><th>الاسم</th><th>النادي</th><th class="num">بطولات</th><th class="num">نقاط</th></tr></thead><tbody>
+    ${groups[c].sort((a,b)=>b.pts-a.pts).map((s,i)=>`<tr><td class="pos ${i<3?'medal'+(i+1):''}">${i+1}</td><td>${esc(s.p.name)}</td><td>${esc(s.club?.name||'')}</td><td class="num">${s.n}</td><td class="num"><b>${s.pts}</b></td></tr>`).join('')}
+  </tbody></table></div>`).join('') || '<div class="empty">مفيش نتايج</div>'}
+  ${isFed()?`<div class="card"><h2>ترتيب الأندية (مجموع نقاط لاعبيها ${rkYear})</h2>${bars(clubPts)}</div>`:''}</div>`;
+}
+
+/* ---------- نافذة ---------- */
+function openDlg(html){ $('#dlgForm').innerHTML = html; $('#dlg').showModal(); }
+function closeDlg(){ $('#dlg').close(); }
+
+/* ---------- تشغيل ---------- */
+load(); render();
+</script>
+</body>
+</html>
